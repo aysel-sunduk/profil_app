@@ -1,0 +1,24 @@
+@model UserProfileApp.Models.UserProfile
+
+@{
+    ViewData["Title"] = "Kullanıcı Sil";
+}
+
+<div class="glass-card p-4 border border-warning-subtle">
+    <div class="d-flex align-items-center gap-3 mb-3 text-warning">
+        <span class="fs-3">⚠️</span>
+        <div>
+            <h4 class="mb-1">Silme işlemi</h4>
+            <p class="mb-0">Bu işlem geri alınamaz. Kullanıcıya ait tüm bilgiler kalıcı olarak silinecek.</p>
+        </div>
+    </div>
+
+    <p class="mb-4"><strong>@Model.FullName</strong> (<span class="text-muted">@Model.Email</span>) kaydını silmek istediğinize emin misiniz?</p>
+
+    <form asp-action="Delete" method="post" class="d-flex gap-2">
+        <input type="hidden" asp-for="Id" />
+        <a asp-action="Index" class="btn btn-ghost">Vazgeç</a>
+        <button type="submit" class="btn btn-outline-danger">Evet, sil</button>
+    </form>
+</div>
+

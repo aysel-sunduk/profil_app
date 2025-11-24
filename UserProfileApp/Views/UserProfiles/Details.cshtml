@@ -1,0 +1,46 @@
+@model UserProfileApp.Models.UserProfile
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayı";
+}
+
+<div class="page-heading mb-4">
+    <div>
+        <p class="eyebrow">Kullanıcı detayı</p>
+        <h1 class="display-6 fw-semibold mb-0">@Model.FullName</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-neon">Düzenle</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Sil</a>
+    </div>
+</div>
+
+<div class="glass-card p-4 d-flex flex-column flex-lg-row gap-4 align-items-center align-items-lg-start">
+    <div>
+        @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+        {
+            <img src="@Model.ProfileImagePath" alt="@Model.FullName" class="profile-image-large" />
+        }
+        else
+        {
+            <div class="placeholder-profile large">Fotoğraf yok</div>
+        }
+    </div>
+    <div class="w-100">
+        <dl class="row mb-0 details-list">
+            <dt class="col-sm-3">E-posta</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Oluşturulma</dt>
+            <dd class="col-sm-9">@Model.CreatedAt.ToLocalTime():F</dd>
+
+            <dt class="col-sm-3">Son Güncelleme</dt>
+            <dd class="col-sm-9">@Model.UpdatedAt.ToLocalTime():F</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-ghost">Listeye dön</a>
+</div>
+

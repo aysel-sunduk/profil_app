@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\UserProfileApp",
+    "\\UserProfileApp\\Controllers",
+    "\\UserProfileApp\\Views",
+    "\\UserProfileApp\\Views\\Home",
+    "\\UserProfileApp\\Views\\UserProfiles",
+    "\\UserProfileApp\\wwwroot",
+    "\\UserProfileApp\\wwwroot\\css"
+  ],
+  "SelectedNode": "\\README.md",
+  "PreviewInSolutionExplorer": false
+}

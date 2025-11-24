@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero-section glass-card">
+    <p class="eyebrow text-muted">Ana Sayfa</p>
+    <h1>Kullanıcı profillerini yönetin</h1>
+    <p class="lead text-muted">
+        Ad, e-posta, parola ve profil fotoğrafıyla kullanıcılar oluşturun, düzenleyin ve takip edin.
+        Gerçek zamanlı doğrulamalar, karanlık tema ve neon butonlar ile premium bir deneyim.
+    </p>
+    <div class="hero-actions">
+        <a asp-controller="UserProfiles" asp-action="Index" class="btn btn-neon btn-lg">Kullanıcı Listesi</a>
+        <a asp-controller="UserProfiles" asp-action="Create" class="btn btn-ghost btn-lg">Yeni Kullanıcı</a>
+    </div>
+</section>
+</div>

@@ -1,0 +1,27 @@
+@model UserProfileApp.Models.UserProfileFormModel
+
+@{
+    ViewData["Title"] = "Yeni Kullanıcı";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Yeni kayıt</p>
+        <h1 class="display-6 fw-semibold mb-0">Kullanıcı Oluştur</h1>
+    </div>
+    <a asp-action="Index" class="btn btn-ghost">Listeye dön</a>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data" class="glass-card p-4">
+    <partial name="_UserProfileForm" model="Model" />
+
+    <div class="mt-4 d-flex justify-content-end gap-2">
+        <a asp-action="Index" class="btn btn-ghost">İptal</a>
+        <button type="submit" class="btn btn-neon px-4">Kaydet</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

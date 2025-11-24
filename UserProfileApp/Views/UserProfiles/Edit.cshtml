@@ -1,0 +1,29 @@
+@model UserProfileApp.Models.UserProfileFormModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Güncelle</p>
+        <h1 class="display-6 fw-semibold mb-0">Kullanıcı Düzenle</h1>
+    </div>
+    <a asp-action="Index" class="btn btn-ghost">Listeye dön</a>
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data" class="glass-card p-4">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ExistingProfileImagePath" />
+    <partial name="_UserProfileForm" model="Model" />
+
+    <div class="mt-4 d-flex justify-content-end gap-2">
+        <a asp-action="Index" class="btn btn-ghost">İptal</a>
+        <button type="submit" class="btn btn-neon px-4">Güncelle</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

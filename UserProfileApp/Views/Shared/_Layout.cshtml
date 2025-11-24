@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UserProfileApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UserProfileApp.styles.css" asp-append-version="true" />
+</head>
+<body class="app-body">
+    <div class="noise-overlay"></div>
+    <div class="app-shell">
+        <header class="app-header mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <a class="navbar-brand site-title text-uppercase text-white mb-0" asp-area="" asp-controller="Home" asp-action="Index">
+                    Profil Uygulaması
+                </a>
+                <nav class="d-flex gap-3 flex-wrap">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                       asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "UserProfiles" ? "active" : "")"
+                       asp-area="" asp-controller="UserProfiles" asp-action="Index">Kullanıcılar</a>
+                </nav>
+                <a asp-controller="UserProfiles" asp-action="Create" class="btn btn-neon">Yeni Kullanıcı</a>
+            </div>
+        </header>
+
+        <main role="main" class="app-main">
+            @RenderBody()
+        </main>
+
+        <footer class="app-footer">
+            &copy; @DateTime.Now.Year - Profil Uygulaması
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
